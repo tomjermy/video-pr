@@ -1,0 +1,22 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import { createPinia, setActivePinia } from "pinia";
+import { useUiStore } from "../ui";
+
+describe("uiStore", () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+  });
+
+  it("updates panel/modal and resets", () => {
+    const store = useUiStore();
+
+    store.setActivePanel("export");
+    store.setModal("confirm-export");
+    expect(store.activePanel).toBe("export");
+    expect(store.modal).toBe("confirm-export");
+
+    store.reset();
+    expect(store.activePanel).toBe("media");
+    expect(store.modal).toBeNull();
+  });
+});

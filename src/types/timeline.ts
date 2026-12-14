@@ -22,3 +22,10 @@ export interface Clip {
 export interface TimelineSelection {
   clipIds: string[];
 }
+
+/** 编排纯数据快照，供求值器与 Command 使用 */
+export interface TimelineState {
+  tracks: Track[];
+  clips: Clip[];
+  selection: TimelineSelection;
+}

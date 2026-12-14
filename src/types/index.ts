@@ -1,7 +1,13 @@
 export type { MediaAsset, MediaType } from "./media";
 export { isAssetPathReady } from "./media";
 
-export type { Track, TrackType, Clip, TimelineSelection } from "./timeline";
+export type {
+  Track,
+  TrackType,
+  Clip,
+  TimelineSelection,
+  TimelineState,
+} from "./timeline";
 
 export type { EvaluatedLayer, EvaluatedScene } from "./scene";
 
