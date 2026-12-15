@@ -1,4 +1,4 @@
-import type { Clip, TimelineState } from "@/types";
+import type { Clip, EditorState } from "@/types";
 import type { Command } from "../Command";
 
 export class AddClipCommand implements Command {
@@ -14,7 +14,7 @@ export class AddClipCommand implements Command {
     this.label = `Add clip ${clip.id}`;
   }
 
-  apply(state: TimelineState): TimelineState {
+  apply(state: EditorState): EditorState {
     const trackExists = state.tracks.some((t) => t.id === this.clip.trackId);
     if (!trackExists) {
       throw new Error(`Track not found: ${this.clip.trackId}`);
@@ -51,7 +51,7 @@ export class DeleteClipCommand implements Command {
     this.label = `Delete clip ${clipId}`;
   }
 
-  apply(state: TimelineState): TimelineState {
+  apply(state: EditorState): EditorState {
     const existing = state.clips.find((c) => c.id === this.clipId);
     if (!existing) {
       return state;

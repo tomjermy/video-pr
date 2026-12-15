@@ -24,6 +24,10 @@ export const useProjectStore = defineStore("project", {
     addAsset(asset: MediaAsset) {
       this.assets = [...this.assets, asset];
     },
+    /** 由历史栈写回素材库 */
+    replaceAssets(assets: MediaAsset[]) {
+      this.assets = assets;
+    },
     markDirty() {
       this.dirty = true;
     },

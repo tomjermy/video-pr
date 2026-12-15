@@ -1,3 +1,5 @@
+import type { MediaAsset } from "./media";
+
 export type TrackType = "video" | "audio";
 
 export interface Track {
@@ -28,4 +30,9 @@ export interface TimelineState {
   tracks: Track[];
   clips: Clip[];
   selection: TimelineSelection;
+}
+
+/** 可撤销编辑的完整快照：时间线 + 工程素材库 */
+export interface EditorState extends TimelineState {
+  assets: MediaAsset[];
 }

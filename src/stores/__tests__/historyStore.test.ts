@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { AddClipCommand } from "@/core/history/commands/ClipCommands";
 import type { Command } from "@/core/history/Command";
-import type { Clip, TimelineState, Track } from "@/types";
+import type { Clip, EditorState, Track } from "@/types";
 import { useHistoryStore } from "../history";
 import { useProjectStore } from "../project";
 import { useTimelineStore } from "../timeline";
@@ -31,7 +31,7 @@ function makeNonUndoableSelection(clipIds: string[]): Command {
     id: "set-selection",
     label: "Set selection",
     undoable: false,
-    apply(state: TimelineState): TimelineState {
+    apply(state: EditorState): EditorState {
       return { ...state, selection: { clipIds: [...clipIds] } };
     },
     invert(): Command {

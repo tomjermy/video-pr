@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import type { Command } from "@/core/history/Command";
-import type { TimelineState } from "@/types";
+import type { EditorState } from "@/types";
 import { useHistoryStore } from "@/stores/history";
 import { useTimelineStore } from "@/stores/timeline";
 
@@ -10,7 +10,7 @@ function setSelectionCommand(clipIds: string[]): Command {
     id: `set-selection:${clipIds.join(",")}`,
     label: "Set selection",
     undoable: true,
-    apply(state: TimelineState): TimelineState {
+    apply(state: EditorState): EditorState {
       return { ...state, selection: { clipIds: [...clipIds] } };
     },
     invert(): Command {

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
-import type { Clip, TimelineState, Track } from "@/types";
+import type { Clip, EditorState, Track } from "@/types";
 import { useHistoryStore } from "@/stores/history";
 import { useTimelineStore } from "@/stores/timeline";
 import { AddClipCommand } from "../ClipCommands";
@@ -24,11 +24,12 @@ const clip: Clip = {
   trimOut: 5,
 };
 
-function emptyState(overrides: Partial<TimelineState> = {}): TimelineState {
+function emptyState(overrides: Partial<EditorState> = {}): EditorState {
   return {
     tracks: [track],
     clips: [],
     selection: { clipIds: [] },
+    assets: [],
     ...overrides,
   };
 }

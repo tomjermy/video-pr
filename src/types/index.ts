@@ -7,6 +7,7 @@ export type {
   Clip,
   TimelineSelection,
   TimelineState,
+  EditorState,
 } from "./timeline";
 
 export type { EvaluatedLayer, EvaluatedScene } from "./scene";

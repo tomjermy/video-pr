@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import type { Command } from "@/core/history/Command";
-import type { TimelineState } from "@/types";
+import type { EditorState, TimelineState } from "@/types";
 import { useProjectStore } from "./project";
 import { useTimelineStore } from "./timeline";
 
@@ -9,6 +9,21 @@ function applyToTimeline(next: TimelineState) {
   timeline.replaceTracks(next.tracks);
   timeline.replaceClips(next.clips);
   timeline.setSelection(next.selection);
+}
+
+function getEditorSnapshot(): EditorState {
+  const timeline = useTimelineStore();
+  const project = useProjectStore();
+  const base = timeline.getSnapshot();
+  return {
+    ...base,
+    assets: project.assets.map((asset) => ({ ...asset })),
+  };
+}
+
+function applyEditorState(next: EditorState) {
+  applyToTimeline(next);
+  useProjectStore().replaceAssets(next.assets);
 }
 
 export const useHistoryStore = defineStore("history", {
@@ -25,10 +40,9 @@ export const useHistoryStore = defineStore("history", {
   },
   actions: {
     execute(command: Command) {
-      const timeline = useTimelineStore();
       const project = useProjectStore();
-      const next = command.apply(timeline.getSnapshot());
-      applyToTimeline(next);
+      const next = command.apply(getEditorSnapshot());
+      applyEditorState(next);
       project.markDirty();
 
       if (command.undoable) {
@@ -40,11 +54,10 @@ export const useHistoryStore = defineStore("history", {
       if (this.undoStack.length === 0) return;
 
       const command = this.undoStack[this.undoStack.length - 1]!;
-      const timeline = useTimelineStore();
       const project = useProjectStore();
       const inverted = command.invert();
-      const next = inverted.apply(timeline.getSnapshot());
-      applyToTimeline(next);
+      const next = inverted.apply(getEditorSnapshot());
+      applyEditorState(next);
       project.markDirty();
 
       this.undoStack = this.undoStack.slice(0, -1);
@@ -54,10 +67,9 @@ export const useHistoryStore = defineStore("history", {
       if (this.redoStack.length === 0) return;
 
       const command = this.redoStack[this.redoStack.length - 1]!;
-      const timeline = useTimelineStore();
       const project = useProjectStore();
-      const next = command.apply(timeline.getSnapshot());
-      applyToTimeline(next);
+      const next = command.apply(getEditorSnapshot());
+      applyEditorState(next);
       project.markDirty();
 
       this.redoStack = this.redoStack.slice(0, -1);
