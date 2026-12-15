@@ -1,7 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import EditorShell from "@/components/editor/EditorShell.vue";
+</script>
 
 <template>
-  <div id="app-root"></div>
+  <div id="app-root">
+    <EditorShell />
+  </div>
 </template>
 
 <style>
@@ -18,5 +22,13 @@ body,
   margin: 0;
   width: 100%;
   height: 100%;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  background: #14161a;
 }
 </style>

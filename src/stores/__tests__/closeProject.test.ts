@@ -52,7 +52,7 @@ describe("close project contract", () => {
     timeline.replaceTracks([track]);
     history.execute(new AddClipCommand(clip));
     timeline.setSelection({ clipIds: ["c1"] });
-    ui.setActivePanel("export");
+    ui.setActivePanel("timeline");
     clock.setDuration(10);
     clock.seek(3);
 

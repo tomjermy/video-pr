@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 
-export type UiPanel = "media" | "export";
+export type UiPanel = "media" | "preview" | "timeline";
 
 export const useUiStore = defineStore("ui", {
   state: (): {

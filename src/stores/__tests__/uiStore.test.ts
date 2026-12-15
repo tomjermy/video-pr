@@ -10,10 +10,13 @@ describe("uiStore", () => {
   it("updates panel/modal and resets", () => {
     const store = useUiStore();
 
-    store.setActivePanel("export");
+    store.setActivePanel("preview");
     store.setModal("confirm-export");
-    expect(store.activePanel).toBe("export");
+    expect(store.activePanel).toBe("preview");
     expect(store.modal).toBe("confirm-export");
+
+    store.setActivePanel("timeline");
+    expect(store.activePanel).toBe("timeline");
 
     store.reset();
     expect(store.activePanel).toBe("media");
