@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { storeToRefs } from "pinia";
+import { usePreviewScene } from "@/composables/usePreviewScene";
 import { t } from "@/i18n";
 import { useUiStore } from "@/stores/ui";
+import PreviewSceneView from "./PreviewSceneView.vue";
 
 const ui = useUiStore();
 const { activePanel } = storeToRefs(ui);
+const { scene } = usePreviewScene();
 
 function focusPanel() {
   ui.setActivePanel("preview");
@@ -22,7 +25,7 @@ function focusPanel() {
       {{ t("editor.preview.title") }}
     </header>
     <div class="preview-panel__stage">
-      <p>{{ t("editor.preview.empty") }}</p>
+      <PreviewSceneView :scene="scene" />
     </div>
   </section>
 </template>
@@ -55,11 +58,11 @@ function focusPanel() {
 .preview-panel__stage {
   flex: 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 0;
   margin: 8px 12px 12px;
   background: #0b0c0f;
   color: #7d8592;
   font-size: 13px;
+  overflow: hidden;
 }
 </style>

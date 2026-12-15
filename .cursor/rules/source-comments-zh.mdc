@@ -1,0 +1,18 @@
+---
+description: 源码注释使用中文（与 AGENTS.md R8 一致）
+alwaysApply: true
+---
+
+# 源码注释语言
+
+- `src/`、`src-tauri/` 中面向人的注释（`//`、块注释、JSDoc/`///`）必须使用**中文**。
+- 标识符、类型名、公开 API 名、协议/日志字段等代码符号保持英文。
+- 用户可见文案放入 `src/i18n/`，不要用注释代替界面文案。
+
+```ts
+// ❌
+/** Preview framing: evaluate scene for display. */
+
+// ✅
+/** 预览取景：求出当前时刻的 EvaluatedScene 供展示。 */
+```
